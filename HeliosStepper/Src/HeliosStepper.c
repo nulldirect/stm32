@@ -13,14 +13,17 @@
 #define DEFAULT_MICROSTEPPING 8
 #define STEPPER_ENABLE_ACTIVE_LOW 1
 #define STEPPER_FORWARD_ACTIVE_HIGH 1
+
 typedef enum {
 	STEPPER_IDLE,
 	STEPPER_MOVING,
 } stepper_state_t;
+
 typedef enum {
 	STEPPER_FORWARD,
 	STEPPER_REVERSE,
 } stepper_direction_t;
+
 typedef struct {
 	GPIO_TypeDef* step_gpio;
 	uint16_t step_pin;
@@ -108,9 +111,9 @@ void HeliosInit(stepper_handle_t *m) {
 
 	m->current_pos = 0;
 	m->target_pos  = 0;
-	m->state   = STEPPER_IDLE;
-	m->dir     = STEPPER_FORWARD;
-	m->enabled = 0;
+	m->state       = STEPPER_IDLE;
+	m->dir         = STEPPER_FORWARD;
+	m->enabled     = 0;
 
 	m->current_speed = 0.0f;
 	m->target_speed  = 0.0f;
